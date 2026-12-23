@@ -12,11 +12,29 @@
 
   function card(item) {
     var art = el("article", "brief-card");
+    var url = safeHttps(item.url);
 
     var top = el("div", "brief-top");
     top.appendChild(el("span", "brief-tag", item.label || "AI 브리핑"));
     top.appendChild(el("span", "brief-date", item.date || ""));
     art.appendChild(top);
+
+    /* 원문 글 제목은 화면에 직접 보여 준다 — 링크가 있으면 제목 자체가 원문 링크 */
+    if (item.source) {
+      var origin = el("p", "brief-origin");
+      origin.appendChild(el("span", "brief-origin-label", "원문 글"));
+      if (url) {
+        var titleLink = el("a", "brief-origin-link", item.source);
+        titleLink.href = url;
+        titleLink.target = "_blank";
+        titleLink.rel = "noopener";
+        titleLink.setAttribute("aria-label", item.source + " — 새 창에서 열기");
+        origin.appendChild(titleLink);
+      } else {
+        origin.appendChild(el("span", "brief-origin-title", item.source));
+      }
+      art.appendChild(origin);
+    }
 
     art.appendChild(el("h3", "brief-hook", item.hook || ""));
 
@@ -45,6 +63,7 @@
     });
     head.appendChild(btn);
     box.appendChild(head);
+    if (item.promptHint) box.appendChild(el("p", "brief-prompt-hint", item.promptHint));
     box.appendChild(el("p", "brief-prompt-text", item.prompt || ""));
     art.appendChild(box);
 
@@ -52,18 +71,15 @@
 
     var foot = el("div", "brief-foot");
     foot.appendChild(el("span", "brief-note", "AI 초안 · 사람 최종 확인"));
-    var url = safeHttps(item.url);
     if (url) {
       var a = el("a", "brief-source", "원문 보기 (새 창)");
       a.href = url;
       a.target = "_blank";
       a.rel = "noopener";
-      art.appendChild(foot);
-      foot.appendChild(a);
       a.setAttribute("aria-label", (item.source || "원문") + " — 새 창에서 열기");
-    } else {
-      art.appendChild(foot);
+      foot.appendChild(a);
     }
+    art.appendChild(foot);
     return art;
   }
 

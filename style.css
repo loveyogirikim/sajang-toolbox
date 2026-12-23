@@ -324,21 +324,29 @@ fieldset .row2{width:100%}
 .briefing{margin-top:56px}
 #tools,.briefing{scroll-margin-top:68px} /* 머리글 바로 가기로 이동할 때 고정 머리글(56px)에 제목이 가리지 않게 */
 .brief-lede{margin:0 0 16px;color:var(--ink2);font-size:16px;max-width:48em}
-.brief-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.brief-lede .nowrap{white-space:nowrap}
+.brief-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));align-items:start;gap:12px}
 @media (min-width:900px){.brief-grid{grid-template-columns:repeat(2,1fr)}}
 .brief-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 .brief-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
 .brief-tag{font-size:13px;font-weight:600;color:var(--brand-hi);background:var(--brand-soft);border:1px solid var(--brand-line);border-radius:999px;padding:2px 10px}
 .brief-date{font-size:13px;color:var(--sub)}
+.brief-origin{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:-2px 0 0;font-size:13px;line-height:1.5;color:var(--sub);min-width:0}
+.brief-origin-label{flex:none;font-weight:600;color:var(--sub)}
+.brief-origin-label::after{content:"·";margin-left:6px;color:var(--line2)}
+.brief-origin-link,.brief-origin-title{min-width:0;font-weight:600;color:var(--ink2);overflow-wrap:anywhere}
+.brief-origin-link{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.brief-origin-link:hover,.brief-origin-link:focus-visible{color:var(--brand-hi);text-decoration-color:currentColor}
 .brief-hook{font-size:18px;line-height:1.45;letter-spacing:-.01em;margin:0}
 .brief-points{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .brief-points li{display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start}
 .brief-num{font-size:13px;font-weight:700;color:var(--brand-hi);font-variant-numeric:tabular-nums;padding-top:3px}
 .brief-points p{margin:0;font-size:15px;line-height:1.6;color:var(--ink2)}
-.brief-prompt{margin-top:auto;padding:14px 16px;background:var(--card2);border:1px solid var(--line);border-radius:10px;min-width:0}
+.brief-prompt{padding:14px 16px;background:var(--card2);border:1px solid var(--line);border-radius:10px;min-width:0}
 .brief-prompt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .brief-prompt-label{font-size:13px;font-weight:700;color:var(--ink)}
 .brief-copy{flex:none;min-height:44px;padding:0 16px}
+.brief-prompt-hint{margin:0 0 8px;font-size:13px;line-height:1.5;color:var(--sub)}
 .brief-prompt-text{margin:0;white-space:pre-wrap;font-size:14px;line-height:1.6;color:var(--ink2);overflow-wrap:anywhere;word-break:normal}
 .brief-safety{margin:0;font-size:13px;line-height:1.5;color:var(--warn)}
 .brief-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
