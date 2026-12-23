@@ -32,6 +32,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .brand{color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:-.02em;padding:10px 0}
 .crumb{color:var(--sub);font-size:14px}
 .crumb::before{content:"/";margin-right:12px;color:var(--line2)}
+.site-nav{margin-left:auto;display:flex;gap:14px;font-size:14px;white-space:nowrap}
+.site-nav a{color:var(--sub);text-decoration:none;font-weight:600;padding:10px 0}
+.site-nav a:hover,.site-nav a:focus-visible{color:var(--ink)}
+@media (max-width:400px){.site-head{gap:8px;padding:0 12px}.site-nav{gap:10px;font-size:13px}}
 
 /* 첫 화면 */
 .hero{padding:48px 0 8px}
@@ -315,3 +319,29 @@ fieldset .row2{width:100%}
 .caption-out{display:block;width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card2);color:var(--ink);font:inherit;font-size:14px;line-height:1.5}
 .page-info{margin:8px 0 0;text-align:center}
 .btn-file{position:relative}.btn-file:focus-within{outline:2px solid var(--brand-hi);outline-offset:2px}
+
+/* 3분 AI 브리핑 (2026-12-23) — ai-toolguide 최신 글을 3줄 요약·복붙 요청문 카드로 */
+.briefing{margin-top:56px}
+.brief-lede{margin:0 0 16px;color:var(--ink2);font-size:16px;max-width:48em}
+.brief-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+@media (min-width:900px){.brief-grid{grid-template-columns:repeat(2,1fr)}}
+.brief-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.brief-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.brief-tag{font-size:13px;font-weight:600;color:var(--brand-hi);background:var(--brand-soft);border:1px solid var(--brand-line);border-radius:999px;padding:2px 10px}
+.brief-date{font-size:13px;color:var(--sub)}
+.brief-hook{font-size:18px;line-height:1.45;letter-spacing:-.01em;margin:0}
+.brief-points{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.brief-points li{display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start}
+.brief-num{font-size:13px;font-weight:700;color:var(--brand-hi);font-variant-numeric:tabular-nums;padding-top:3px}
+.brief-points p{margin:0;font-size:15px;line-height:1.6;color:var(--ink2)}
+.brief-prompt{margin-top:auto;padding:14px 16px;background:var(--card2);border:1px solid var(--line);border-radius:10px;min-width:0}
+.brief-prompt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.brief-prompt-label{font-size:13px;font-weight:700;color:var(--ink)}
+.brief-copy{flex:none;min-height:44px;padding:0 16px}
+.brief-prompt-text{margin:0;white-space:pre-wrap;font-size:14px;line-height:1.6;color:var(--ink2);overflow-wrap:anywhere;word-break:normal}
+.brief-safety{margin:0;font-size:13px;line-height:1.5;color:var(--warn)}
+.brief-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.brief-note{color:var(--sub);font-weight:600}
+.brief-source{font-weight:600}
+@media (max-width:480px){.brief-grid{grid-template-columns:1fr}.brief-card{padding:16px}}
+@media print{.briefing{display:none}}
