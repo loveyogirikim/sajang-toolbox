@@ -322,6 +322,7 @@ fieldset .row2{width:100%}
 
 /* 3분 AI 브리핑 (2026-12-23) — ai-toolguide 최신 글을 3줄 요약·복붙 요청문 카드로 */
 .briefing{margin-top:56px}
+#tools,.briefing{scroll-margin-top:68px} /* 머리글 바로 가기로 이동할 때 고정 머리글(56px)에 제목이 가리지 않게 */
 .brief-lede{margin:0 0 16px;color:var(--ink2);font-size:16px;max-width:48em}
 .brief-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
 @media (min-width:900px){.brief-grid{grid-template-columns:repeat(2,1fr)}}
