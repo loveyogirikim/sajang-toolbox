@@ -9,7 +9,8 @@
 
 ## 구조
 
-- `index.html`, `hub.js`, `ui.js`, `style.css` — 첫 화면(도구 찾기·목록)
+- `index.html`, `hub.js`, `ui.js`, `style.css` — 첫 화면(도구 찾기·목록·3분 AI 브리핑)
+- `briefing.js`, `data/briefing.json` — 3분 AI 브리핑 코너(ai-toolguide 최신 글 3줄 요약·복붙 요청문 카드)의 화면 스크립트와 카드 데이터
 - `apps/` — 도구별 페이지(HTML)와 화면 스크립트
 - `core/` — 도구별 계산·생성 로직
 - `data/` — 도구 목록, 노무 요율, 업무 달력, 광고 위험 표현 규칙, 상세페이지 템플릿, 같은 말 사전(`search-words.json` — 생활 말투를 도구 이름으로 이어 주는 검색어 사전) 등
